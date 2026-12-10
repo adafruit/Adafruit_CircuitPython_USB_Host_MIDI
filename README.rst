@@ -91,6 +91,8 @@ Usage Example
 
 .. code-block:: python
 
+  import usb.core
+
   import adafruit_midi
   import adafruit_usb_host_midi
 
