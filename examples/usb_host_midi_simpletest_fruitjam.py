@@ -2,10 +2,13 @@
 #
 # SPDX-License-Identifier: MIT
 
+import sys
+
 import adafruit_midi
 import adafruit_tlv320
 import audiobusio
 import board
+import supervisor
 import synthio
 import usb.core
 from adafruit_midi.note_off import NoteOff
@@ -15,7 +18,11 @@ from pwmio import PWMOut
 
 import adafruit_usb_host_midi
 
-release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 print("Looking for midi device")
 raw_midi = None
 while raw_midi is None:
